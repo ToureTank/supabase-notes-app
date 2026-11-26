@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A small private notes app powered by Supabase."
+    />
+    <meta name="theme-color" content="#11131a" />
+    <title>Quiet Notes</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Quiet Notes home">
+        <span class="brand-mark" aria-hidden="true">q</span>
+        <span>Quiet Notes</span>
+      </a>
+      <span class="header-note">A private space for your thoughts</span>
+    </header>
+
+    <main id="main" class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR SPACE, YOUR NOTES</p>
+        <h1 id="page-title">Keep the little things<br />that matter.</h1>
+        <p class="intro-copy">
+          Sign in to write, revisit, and manage notes that belong to you.
+        </p>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="auth-panel" class="auth-grid" aria-label="Account access">
+        <form id="login-form" class="panel auth-card">
+          <div class="panel-heading">
+            <p class="eyebrow">WELCOME BACK</p>
+            <h2>Sign in</h2>
+          </div>
+          <label for="login-email">Email</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+          <label for="login-password">Password</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="8"
+            required
+          />
+          <button class="button button-primary" type="submit">Sign in</button>
+        </form>
+
+        <form id="signup-form" class="panel auth-card">
+          <div class="panel-heading">
+            <p class="eyebrow">START FRESH</p>
+            <h2>Create account</h2>
+          </div>
+          <label for="signup-email">Email</label>
+          <input
+            id="signup-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+          <label for="signup-password">Password</label>
+          <input
+            id="signup-password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="72"
+            required
+          />
+          <p class="field-hint">Use at least 8 characters.</p>
+          <button class="button button-primary" type="submit">
+            Create account
+          </button>
+        </form>
+      </section>
+
+      <section id="notes-panel" class="notes-layout" aria-label="Your notes" hidden>
+        <div class="notes-toolbar">
+          <div>
+            <p class="eyebrow">SIGNED IN AS</p>
+            <p id="signed-in-email" class="signed-in-email"></p>
+          </div>
+          <button id="signout-button" class="button button-quiet" type="button">
+            Log out
+          </button>
+        </div>
+
+        <form id="note-form" class="panel note-editor">
+          <div class="panel-heading">
+            <p class="eyebrow">MAKE A NOTE</p>
+            <h2 id="editor-title">New note</h2>
+          </div>
+          <label for="note-title">Title</label>
+          <input
+            id="note-title"
+            name="title"
+            type="text"
+            maxlength="120"
+            autocomplete="off"
+            required
+          />
+          <label for="note-body">Note</label>
+          <textarea
+            id="note-body"
+            name="body"
+            rows="7"
+            maxlength="10000"
+            placeholder="Write something you want to remember…"
+          ></textarea>
+          <div class="editor-actions">
+            <button id="save-note-button" class="button button-primary" type="submit">
+              Save note
+            </button>
+            <button id="cancel-edit-button" class="button button-quiet" type="button" hidden>
+              Cancel edit
+            </button>
+          </div>
+        </form>
+
+        <section class="notes-list-section" aria-labelledby="notes-heading">
+          <div class="list-heading">
+            <div>
+              <p class="eyebrow">YOUR COLLECTION</p>
+              <h2 id="notes-heading">Notes</h2>
+            </div>
+            <span id="notes-count" class="notes-count">0</span>
+          </div>
+          <p id="empty-state" class="empty-state">
+            No notes yet. Add one whenever you’re ready.
+          </p>
+          <ul id="notes-list" class="notes-list"></ul>
+        </section>
+      </section>
+
+      <aside id="privacy-note" class="privacy-note">
+        <span class="privacy-icon" aria-hidden="true">◎</span>
+        <p>
+          Your notes are tied to your account. Row-level security keeps each
+          account’s notes separate.
+        </p>
+      </aside>
+      <noscript>
+        <p class="status" role="alert">This app needs JavaScript to connect to Supabase.</p>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <span>Quiet Notes</span>
+      <span>Simple by design. Private by default.</span>
+    </footer>
+  </body>
+</html>
