@@ -12,13 +12,13 @@ The project URL and **publishable** key are configured in [`app.js`](app.js). Pu
 
 ## Run locally
 
-From this directory, start Python’s static server:
+From this directory, start the included Node.js static server:
 
-```powershell
-py -m http.server 8000
+```sh
+node serve.mjs
 ```
 
-Open [http://localhost:8000](http://localhost:8000). No build step or package install is required.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). No package install or build step is required.
 
 ## Test account isolation
 
